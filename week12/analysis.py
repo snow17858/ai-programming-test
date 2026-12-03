@@ -1,0 +1,24 @@
+import pandas as pd
+
+
+def 정제(df):
+    정제된_df = df.copy()
+
+    # 점수가 비어 있는 행을 삭제한다.
+    정제된_df = 정제된_df.dropna(subset=["점수"])
+    print("점수 결측 행 삭제 후:", len(정제된_df))
+
+    # 모든 열의 값이 같은 중복 행을 삭제한다.
+    정제된_df = 정제된_df.drop_duplicates()
+    print("중복 행 삭제 후:", len(정제된_df))
+
+    # 반과 과목 값의 앞뒤 공백을 제거한다.
+    정제된_df["반"] = 정제된_df["반"].str.strip()
+    정제된_df["과목"] = 정제된_df["과목"].str.strip()
+    print("공백 제거 후:", len(정제된_df))
+
+    # 점수가 0 이상 100 이하인 행만 남긴다.
+    정제된_df = 정제된_df[정제된_df["점수"].between(0, 100)]
+    print("점수 범위 확인 후:", len(정제된_df))
+
+    return 정제된_df
