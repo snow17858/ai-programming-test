@@ -24,6 +24,14 @@ def 정제(df):
     return 정제된_df
 
 
+def 반별평균(df):
+    # 반별 개수, 평균, 중앙값, 최댓값을 구해 소수 둘째 자리까지 표시한다.
+    통계표 = df.groupby("반")["점수"].agg(["count", "mean", "median", "max"]).round(2)
+    print(통계표)
+
+    return 통계표["mean"]
+
+
 if __name__ == "__main__":
     df = pd.read_csv("scores_2026.csv", encoding="utf-8")
     정제된_df = 정제(df)
@@ -42,3 +50,5 @@ if __name__ == "__main__":
     # 과목과 반별 점수 평균을 구한다.
     과목_반별_평균 = 정제된_df.groupby(["과목", "반"])["점수"].mean()
     print(과목_반별_평균)
+
+    반별_평균값 = 반별평균(정제된_df)
