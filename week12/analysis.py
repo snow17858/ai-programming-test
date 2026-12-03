@@ -22,3 +22,15 @@ def 정제(df):
     print("점수 범위 확인 후:", len(정제된_df))
 
     return 정제된_df
+
+
+if __name__ == "__main__":
+    df = pd.read_csv("scores_2026.csv", encoding="utf-8")
+    정제된_df = 정제(df)
+
+    # 과목이 수학인 행만 남긴다.
+    수학_df = 정제된_df[정제된_df["과목"] == "수학"]
+    print(len(수학_df))
+
+    # 1반이면서 점수가 90점 이상인 행만 남긴다.
+    반1_90점이상_df = 정제된_df[(정제된_df["반"] == "1반") & (정제된_df["점수"] >= 90)]
